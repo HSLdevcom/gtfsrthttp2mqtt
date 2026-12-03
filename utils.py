@@ -1,3 +1,11 @@
+def escape_topic_level(value):
+    """Make a value safe to use as one MQTT topic level.
+
+    '/' would split the value into several levels, so it is replaced with its
+    percent-encoding '%2F'. Values without '/' are returned unchanged.
+    """
+    return str(value).replace("/", "%2F")
+
 def parse_route_id(feed, route_id, trip_id, otp_data):
     if feed == "tampere":
         if len(route_id) > 6 and route_id[-6:] == "701871":
